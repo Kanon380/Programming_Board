@@ -35,24 +35,24 @@
 
   <template id="studentCardTemplate">
     <article class="student-card">
-      <div class="card-topline">
-        <span class="student-number"></span>
-        <span class="status-badge">未対応</span>
+      <div class="student-header-row">
+        <label class="field-label name-field">名前
+          <input class="student-name" type="text" maxlength="20" placeholder="名前を入力" autocomplete="off" />
+        </label>
+
+        <label class="field-label score-field">スコア
+          <input class="typing-score" type="number" min="0" max="9999" inputmode="numeric" placeholder="0〜9999" />
+        </label>
+
+        <div class="status-action">
+          <span class="status-badge">未対応</span>
+          <button type="button" class="typing-achieved-button">スコア達成にする</button>
+        </div>
       </div>
-
-      <label class="field-label name-field">名前
-        <input class="student-name" type="text" maxlength="20" placeholder="名前を入力" autocomplete="off" />
-      </label>
-
-      <label class="field-label score-field">スコア
-        <input class="typing-score" type="number" min="0" max="9999" inputmode="numeric" placeholder="0〜9999" />
-      </label>
 
       <label class="field-label goal-field">きょうの目標
         <textarea class="student-goal" rows="3" maxlength="100" placeholder="例：変数を使ったゲームを完成させる"></textarea>
       </label>
-
-      <button type="button" class="typing-achieved-button">スコア達成にする</button>
 
       <label class="field-label reason-field">星を変更する理由
         <select class="point-reason">

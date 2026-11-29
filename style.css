@@ -48,11 +48,12 @@ h1 { margin: 0; color: var(--navy); font-size: clamp(1.7rem, 3.2vw, 2.5rem); let
 .summary-item.attention { background: #fff7e6; outline: 2px solid #ffd775; }
 
 .student-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.student-card { display: flex; flex-direction: column; gap: 9px; min-height: 0; padding: 13px; border: 2px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); transition: border-color .18s, box-shadow .18s, transform .18s; }
+.student-card { display: flex; flex-direction: column; justify-content: center; gap: 9px; min-height: 0; padding: 13px; border: 2px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); transition: border-color .18s, box-shadow .18s, transform .18s; }
 .student-card.needs-attention { border-color: #f2ae19; box-shadow: 0 8px 22px rgb(204 143 0 / 16%); }
 .student-card.is-achieved { border-color: #70c8a8; background: linear-gradient(135deg, #fff 70%, var(--green-pale)); }
-.card-topline { display: flex; justify-content: space-between; align-items: center; }
-.student-number { color: var(--muted); font-size: .85rem; font-weight: 700; }
+.student-header-row { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(55px, .7fr) minmax(84px, 1fr); gap: 6px; align-items: end; }
+.status-action { display: grid; gap: 4px; justify-items: stretch; }
+.status-action .status-badge { justify-self: center; }
 .status-badge { padding: 4px 9px; border-radius: 999px; color: #8a5a00; background: #fff1ca; font-size: .78rem; font-weight: 800; }
 .status-badge.attended { color: #086247; background: #d9f3e7; }
 
@@ -91,9 +92,8 @@ input:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px r
 @media (max-width: 900px) { .student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 901px) {
   .student-grid { grid-auto-rows: calc((100dvh - 180px) / 2); }
-  .student-card { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(60px, .7fr) minmax(85px, 1fr); grid-template-rows: auto; gap: 6px 8px; overflow: hidden; align-content: start; }
-  .card-topline, .goal-field, .reason-field, .card-actions { grid-column: 1 / -1; }
-  .typing-achieved-button { grid-column: 3; grid-row: 2; align-self: end; }
+  .student-card { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(60px, .7fr) minmax(85px, 1fr); grid-template-rows: auto; gap: 6px 8px; overflow: hidden; align-content: center; }
+  .student-header-row, .goal-field, .reason-field, .card-actions { grid-column: 1 / -1; }
   .points-row { grid-column: 1; }
   .point-history { grid-column: 2 / -1; align-self: stretch; }
   .field-label { gap: 3px; font-size: .8rem; }

@@ -41,7 +41,6 @@ function render() {
     const attendButton = card.querySelector(".attend-button");
     const badge = card.querySelector(".status-badge");
     const history = card.querySelector(".point-history");
-    card.querySelector(".student-number").textContent = `生徒 ${index + 1}`;
     name.value = student.name;
     goal.value = student.goal;
     score.value = student.typingScore;
