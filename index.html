@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="プログラミング教室用の生徒サポートボード" />
+  <title>今日の目標ボード☆</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>今日の目標ボード☆</h1>
+      </div>
+      <div class="student-controls" aria-label="表示する生徒数">
+        <span>生徒</span>
+        <button type="button" id="removeStudent" class="icon-button" aria-label="生徒を1人減らす">−</button>
+        <output id="studentCount" aria-live="polite">1人</output>
+        <button type="button" id="addStudent" class="icon-button" aria-label="生徒を1人増やす">＋</button>
+        <span class="limit">最大6人</span>
+      </div>
+    </header>
+
+    <section class="summary" aria-label="教室の状況">
+      <div class="summary-item"><span>表示中</span><strong id="visibleSummary">1人</strong></div>
+      <div class="summary-item attention"><span>未対応</span><strong id="unattendedSummary">1人</strong></div>
+      <div class="summary-item"><span>目標達成</span><strong id="achievedSummary">0人</strong></div>
+    </section>
+
+    <section id="studentGrid" class="student-grid" aria-label="生徒カード"></section>
+
+    <p class="save-note" role="status">この画面の内容は保存されません。ページを閉じるとすべて消えます。</p>
+  </main>
+
+  <template id="studentCardTemplate">
+    <article class="student-card">
+      <div class="card-topline">
+        <span class="student-number"></span>
+        <span class="status-badge">未対応</span>
+      </div>
+
+      <label class="field-label name-field">名前
+        <input class="student-name" type="text" maxlength="20" placeholder="名前を入力" autocomplete="off" />
+      </label>
+
+      <label class="field-label score-field">スコア
+        <input class="typing-score" type="number" min="0" max="9999" inputmode="numeric" placeholder="0〜9999" />
+      </label>
+
+      <label class="field-label goal-field">きょうの目標
+        <textarea class="student-goal" rows="3" maxlength="100" placeholder="例：変数を使ったゲームを完成させる"></textarea>
+      </label>
+
+      <button type="button" class="typing-achieved-button">スコア達成にする</button>
+
+      <label class="field-label reason-field">星を変更する理由
+        <select class="point-reason">
+          <option value="">理由を選んでください</option>
+          <optgroup label="プラス内容">
+            <option value="宿題をしてきた">宿題をしてきた</option>
+            <option value="集中してタイピングに取り組めていた">集中してタイピングに取り組めていた</option>
+            <option value="ホームポジションを80%守れていた">ホームポジションを80%守れていた</option>
+            <option value="適切な目標を決めた">適切な目標を決めた</option>
+            <option value="適切な宿題を自分で決めた">適切な宿題を自分で決めた</option>
+            <option value="一度も注意されなかった">一度も注意されなかった</option>
+            <option value="5分以上自分でしっかり考えた">5分以上自分でしっかり考えた</option>
+          </optgroup>
+          <optgroup label="マイナス内容">
+            <option value="2回以上注意されても直せなかった">2回以上注意されても直せなかった</option>
+            <option value="他の子が傷つくようなことを言った">他の子が傷つくようなことを言った</option>
+          </optgroup>
+          <optgroup label="その他">
+            <option value="その他">その他</option>
+          </optgroup>
+        </select>
+      </label>
+
+      <div class="points-row">
+        <span class="field-label">ほし</span>
+        <div class="stepper" aria-label="ほしの数">
+          <button type="button" class="point-minus" aria-label="ほしを1つ減らす">−</button>
+          <output class="point-value" aria-live="polite">0</output>
+          <button type="button" class="point-plus" aria-label="ほしを1つ増やす">＋</button>
+        </div>
+      </div>
+
+      <div class="point-history" hidden>
+        <button type="button" class="point-history-toggle" aria-expanded="false">星の記録</button>
+        <ul hidden></ul>
+      </div>
+
+      <div class="card-actions">
+        <button type="button" class="goal-button">目標を達成にする</button>
+        <button type="button" class="attend-button">対応済みにする</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>

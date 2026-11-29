@@ -1,0 +1,120 @@
+:root {
+  --navy: #16324f;
+  --blue: #2168ad;
+  --sky: #eaf5ff;
+  --yellow: #ffbf2f;
+  --green: #168268;
+  --green-pale: #e7f7ee;
+  --red: #b3261e;
+  --ink: #183044;
+  --muted: #5c7081;
+  --line: #cbd9e5;
+  --surface: #ffffff;
+  --shadow: 0 8px 22px rgb(22 50 79 / 12%);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background: linear-gradient(145deg, #e8f5ff 0%, #f8fbff 46%, #eff8f4 100%);
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
+
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+
+.app-shell { max-width: 1440px; margin: 0 auto; padding: 18px clamp(16px, 2.5vw, 34px) 24px; }
+
+.app-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 12px; }
+.eyebrow { margin: 0 0 4px; color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: .09em; }
+h1 { margin: 0; color: var(--navy); font-size: clamp(1.7rem, 3.2vw, 2.5rem); letter-spacing: .03em; }
+.header-note { margin: 7px 0 0; color: var(--muted); }
+
+.student-controls { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; justify-content: flex-end; padding: 12px 15px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 0 3px 10px rgb(22 50 79 / 6%); font-weight: 700; }
+.student-controls output { min-width: 2.6em; text-align: center; color: var(--navy); }
+.limit { color: var(--muted); font-size: .8rem; font-weight: 500; }
+
+.icon-button, .stepper button { display: grid; place-items: center; border: 0; border-radius: 9px; padding: 0; color: #fff; background: var(--blue); font-size: 1.35rem; font-weight: 700; line-height: 1; text-indent: 0; }
+.icon-button { width: 34px; height: 34px; }
+.icon-button:disabled, .stepper button:disabled { cursor: not-allowed; opacity: .42; }
+
+.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.summary-item { padding: 8px 14px; border-radius: 12px; background: #fff; box-shadow: 0 3px 10px rgb(22 50 79 / 6%); }
+.summary-item span { color: var(--muted); font-size: .86rem; }
+.summary-item strong { display: block; margin-top: 2px; color: var(--navy); font-size: 1.4rem; }
+.summary-item.attention { background: #fff7e6; outline: 2px solid #ffd775; }
+
+.student-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.student-card { display: flex; flex-direction: column; gap: 9px; min-height: 0; padding: 13px; border: 2px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); transition: border-color .18s, box-shadow .18s, transform .18s; }
+.student-card.needs-attention { border-color: #f2ae19; box-shadow: 0 8px 22px rgb(204 143 0 / 16%); }
+.student-card.is-achieved { border-color: #70c8a8; background: linear-gradient(135deg, #fff 70%, var(--green-pale)); }
+.card-topline { display: flex; justify-content: space-between; align-items: center; }
+.student-number { color: var(--muted); font-size: .85rem; font-weight: 700; }
+.status-badge { padding: 4px 9px; border-radius: 999px; color: #8a5a00; background: #fff1ca; font-size: .78rem; font-weight: 800; }
+.status-badge.attended { color: #086247; background: #d9f3e7; }
+
+.field-label { display: grid; gap: 6px; color: var(--navy); font-size: .87rem; font-weight: 800; }
+input, textarea, select { width: 100%; border: 1.5px solid var(--line); border-radius: 9px; padding: 8px; color: var(--ink); background: #fff; outline: none; font-weight: 500; }
+textarea { resize: vertical; min-height: 54px; }
+input:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgb(33 104 173 / 16%); }
+.field-note { color: var(--muted); font-size: .75rem; font-weight: 500; }
+.typing-achieved-button { min-height: 34px; border: 2px solid var(--blue); border-radius: 9px; color: var(--navy); background: #fff; font-size: .85rem; font-weight: 800; }
+.typing-achieved-button.achieved { border-color: #62bb98; color: #07533a; background: var(--green-pale); }
+.typing-achieved-button:disabled { cursor: not-allowed; opacity: .45; }
+.point-history { position: relative; color: var(--ink); font-size: .8rem; }
+.point-history-toggle { width: 100%; min-height: 33px; border: 1px solid #e6b33c; border-radius: 7px; color: #765000; background: #fff9e9; font-size: .8rem; font-weight: 800; }
+.point-history-toggle::after { content: " ▾"; }
+.point-history-toggle[aria-expanded="true"]::after { content: " ▴"; }
+.point-history ul { position: absolute; right: 0; bottom: calc(100% + 5px); z-index: 2; width: min(290px, 82vw); max-height: 170px; margin: 0; padding: 8px 10px 8px 25px; overflow-y: auto; border: 1px solid #e6b33c; border-radius: 8px; background: #fffdf6; box-shadow: 0 6px 16px rgb(22 50 79 / 18%); }
+.point-history li { margin: 3px 0; }
+
+.points-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.stepper { display: flex; align-items: center; gap: 8px; }
+.stepper button { width: 33px; height: 33px; }
+.stepper button:hover, .icon-button:hover { background: #15538d; }
+.point-value { min-width: 54px; color: #9a6600; font-size: 1.25rem; font-weight: 900; text-align: center; }
+.point-value::before { content: "★ "; color: var(--yellow); }
+
+.card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: auto; }
+.card-actions button { min-height: 48px; border: 2px solid transparent; border-radius: 10px; padding: 7px 8px; font-weight: 800; }
+.goal-button { color: #fff; background: var(--green); }
+.goal-button.achieved { color: #07533a; border-color: #62bb98; background: #fff; }
+.attend-button { color: var(--navy); border-color: var(--blue) !important; background: #fff; }
+.attend-button.attended { color: #fff; background: var(--blue); }
+.card-actions button:hover { filter: brightness(.95); transform: translateY(-1px); }
+
+.save-note { margin: 12px 0 0; color: var(--muted); font-size: .83rem; text-align: center; }
+
+@media (max-width: 900px) { .student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 901px) {
+  .student-grid { grid-auto-rows: calc((100dvh - 180px) / 2); }
+  .student-card { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(60px, .7fr) minmax(85px, 1fr); grid-template-rows: auto; gap: 6px 8px; overflow: hidden; align-content: start; }
+  .card-topline, .goal-field, .reason-field, .card-actions { grid-column: 1 / -1; }
+  .typing-achieved-button { grid-column: 3; grid-row: 2; align-self: end; }
+  .points-row { grid-column: 1; }
+  .point-history { grid-column: 2 / -1; align-self: stretch; }
+  .field-label { gap: 3px; font-size: .8rem; }
+  input, textarea, select { padding: 5px 7px; font-size: .88rem; }
+  textarea { min-height: 40px; }
+  .typing-achieved-button { min-height: 30px; font-size: .78rem; }
+  .points-row { gap: 6px; }
+  .stepper { gap: 5px; }
+  .stepper button { width: 28px; height: 28px; }
+  .point-value { min-width: 42px; font-size: 1rem; }
+  .point-history { font-size: .72rem; }
+  .point-history-toggle { min-height: 28px; font-size: .72rem; }
+  .point-history ul { max-height: 150px; }
+  .card-actions button { min-height: 34px; font-size: .78rem; }
+}
+@media (max-width: 620px) {
+  .app-shell { padding-top: 20px; }
+  .app-header { align-items: flex-start; flex-direction: column; }
+  .student-controls { justify-content: flex-start; width: 100%; }
+  .summary { gap: 8px; }
+  .summary-item { padding: 10px; }
+  .summary-item strong { font-size: 1.2rem; }
+  .student-grid { grid-template-columns: 1fr; gap: 14px; }
+}
