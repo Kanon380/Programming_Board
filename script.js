@@ -15,12 +15,7 @@ const countOutput = document.querySelector("#studentCount");
 
 function updateSummary() {
   const { students } = state;
-  const attended = students.filter((student) => student.attended).length;
-  const achieved = students.filter((student) => student.achieved).length;
   countOutput.textContent = `${students.length}人`;
-  document.querySelector("#visibleSummary").textContent = `${students.length}人`;
-  document.querySelector("#unattendedSummary").textContent = `${students.length - attended}人`;
-  document.querySelector("#achievedSummary").textContent = `${achieved}人`;
   addButton.disabled = students.length >= MAX_STUDENTS;
   removeButton.disabled = students.length <= 1;
 }
