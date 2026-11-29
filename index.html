@@ -44,8 +44,8 @@
         </div>
       </div>
 
-      <label class="field-label goal-field">きょうの目標
-        <textarea class="student-goal" rows="3" maxlength="100" placeholder="例：変数を使ったゲームを完成させる"></textarea>
+      <label class="field-label goal-field">今日の目標
+        <input class="student-goal" type="text" maxlength="100" placeholder="例：変数を使ったゲームを完成させる" autocomplete="off" />
       </label>
 
       <label class="field-label reason-field">星を変更する理由
@@ -71,7 +71,6 @@
       </label>
 
       <div class="points-row">
-        <span class="field-label">ほし</span>
         <div class="stepper" aria-label="ほしの数">
           <button type="button" class="point-minus" aria-label="ほしを1つ減らす">−</button>
           <output class="point-value" aria-live="polite">0</output>

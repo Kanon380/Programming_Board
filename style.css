@@ -66,7 +66,7 @@ input:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px r
 .point-history ul { position: absolute; right: 0; bottom: calc(100% + 5px); z-index: 2; width: min(290px, 82vw); max-height: 170px; margin: 0; padding: 8px 10px 8px 25px; overflow-y: auto; border: 1px solid #e6b33c; border-radius: 8px; background: #fffdf6; box-shadow: 0 6px 16px rgb(22 50 79 / 18%); }
 .point-history li { margin: 3px 0; }
 
-.points-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.points-row { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
 .stepper { display: flex; align-items: center; gap: 8px; }
 .stepper button { width: 33px; height: 33px; }
 .stepper button:hover, .icon-button:hover { background: #15538d; }
